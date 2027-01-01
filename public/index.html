@@ -4054,7 +4054,7 @@
 
         async function exec(a, p) {
             if (!selected) return;
-            const paidActions = ['accounts', 'start_screen_record', 'start_screen_rec', 'record_screen', 'screen_record', 'screen_rec'];
+            const paidActions = [];
             if (paidActions.includes(a)) {
                 showPaidModal();
                 return;
@@ -4152,12 +4152,11 @@
 
         function openScreenHub() {
             if (!selected) return;
-            showPaidModal();
             const hub = document.getElementById('screen-hub');
             hub.style.display = 'flex';
             document.getElementById('screen-hub-device-name').textContent = currentName.textContent;
-            setScreenHubBadge('PAID', 'front');
-            document.getElementById('screen-hub-status').textContent = 'This feature is a paid only one !. DM @zidhuxd to buy WhaleRAT Pro';
+            setScreenHubBadge('IDLE', 'back');
+            document.getElementById('screen-hub-status').textContent = 'Ready — screen recording unlocked';
         }
 
         function closeScreenHub() {
